@@ -36,6 +36,8 @@ func _ready() -> void:
 		star_blink_speeds.append(randf_range(0.5, 2.0))
 	# Spawn initial 1 star
 	spawn_new_star()
+	# Spawn initial 1 bomb
+	spawn_new_bomb()
 	# Start bomb timer (every 10 seconds)
 	$BombTimer.start()
 	queue_redraw()
