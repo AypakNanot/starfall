@@ -1,0 +1,22 @@
+# Godot
+.import/
+*.import
+*.uid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Export
+*.zip
+*.tar.gz

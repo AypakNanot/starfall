@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://1b2c3d4e5f6"]
+
+[ext_resource type="Script" uid="uid://diu7mjpi0x5ps" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bxyj8x7q3k4v4" path="res://scenes/Player.tscn" id="2_player"]
+
+[node name="Main" type="Node2D" unique_id="564360968"]
+script = ExtResource("1_main")
+
+[node name="Player" parent="." unique_id="1303685757" instance=ExtResource("2_player")]
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id="76801666"]
+wait_time = 0.8
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id="1950001958"]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id="1679815835"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="PausedLabel" type="Label" parent="CanvasLayer" unique_id="1055819897"]
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+anchor_left = 0.5
+anchor_top = 0.5
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+alignment = 1
+valignment = 1
