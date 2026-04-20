@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bomb123"]
+[gd_scene load_steps=3 format=3 uid="uid://bomb123"]
 
 [ext_resource type="Script" path="res://scripts/Bomb.gd" id="1_bomb"]
 
@@ -15,4 +15,4 @@ shape = SubResource("CircleShape2D_bomb")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.8, 0.8)
-modulate = Color(0.15, 0.15, 0.15)
+modulate = Color(0.15, 0.15, 0.15, 1)
