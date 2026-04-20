@@ -1,25 +1,25 @@
-[gd_scene format=3 uid="uid://1b2c3d4e5f6"]
+[gd_scene load_steps=3 format=3 uid="uid://1b2c3d4e5f6"]
 
 [ext_resource type="Script" uid="uid://diu7mjpi0x5ps" path="res://scripts/Main.gd" id="1_main"]
 [ext_resource type="PackedScene" uid="uid://bxyj8x7q3k4v4" path="res://scenes/Player.tscn" id="2_player"]
 
-[node name="Main" type="Node2D" unique_id="564360968"]
+[node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Player" parent="." unique_id="1303685757" instance=ExtResource("2_player")]
+[node name="Player" parent="." instance=ExtResource("2_player")]
 
-[node name="SpawnTimer" type="Timer" parent="." unique_id="76801666"]
+[node name="SpawnTimer" type="Timer" parent="."]
 wait_time = 0.8
 autostart = true
 
-[node name="BombTimer" type="Timer" parent="." unique_id="bomb_timer_123"]
+[node name="BombTimer" type="Timer" parent="."]
 wait_time = 10.0
 autostart = true
 one_shot = false
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id="1950001958"]
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id="1679815835"]
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 100.0
@@ -27,7 +27,7 @@ offset_bottom = 52.0
 theme_override_font_sizes/font_size = 32
 text = "0"
 
-[node name="PausedLabel" type="Label" parent="CanvasLayer" unique_id="1055819897"]
+[node name="PausedLabel" type="Label" parent="CanvasLayer"]
 visible = false
 offset_left = 0
 offset_top = 0
@@ -40,7 +40,7 @@ text = "PAUSED"
 alignment = 1
 valignment = 1
 
-[node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id="game_over_456"]
+[node name="GameOverLabel" type="Label" parent="CanvasLayer"]
 visible = false
 offset_left = 0
 offset_top = 0
@@ -52,4 +52,4 @@ theme_override_font_sizes/font_size = 64
 text = "GAME OVER"
 alignment = 1
 valignment = 1
-modulate = Color(1, 0.3, 0.3)
+modulate = Color(1, 0.3, 0.3, 1)
