@@ -44,6 +44,11 @@ func on_missed() -> void:
 	_update_shape()
 	queue_redraw()
 
+func half_width() -> void:
+	current_width = max(current_width / 2.0, MIN_WIDTH)
+	_update_shape()
+	queue_redraw()
+
 func _update_shape() -> void:
 	$CollisionShape2D.shape = RectangleShape2D.new()
 	$CollisionShape2D.shape.size = Vector2(current_width, HEIGHT)

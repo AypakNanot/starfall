@@ -2,23 +2,30 @@ extends Node2D
 
 var score: int = 0
 var star_scene: PackedScene
+var bomb_scene: PackedScene
 var background_stars: Array[Vector2] = []
 var star_sizes: Array[float] = []
 var star_phases: Array[float] = []
 var star_blink_speeds: Array[float] = []
 var is_paused: bool = false
+var is_game_over: bool = false
 var paused_blink_timer: float = 0.0
+var bomb_hits: int = 0
+const MAX_BOMB_HITS = 10
 
 const SPAWN_INTERVAL = 0.8
 const SPAWN_X_MIN = 80.0
 const SPAWN_X_MAX = 880.0
 const SPAWN_Y = -30.0
+const BOMB_SPAWN_INTERVAL = 10.0
 const NUM_STARS = 80
 const SCROLL_SPEED = 20.0
 
 func _ready() -> void:
 	star_scene = load("res://scenes/Star.tscn")
+	bomb_scene = load("res://scenes/Bomb.tscn")
 	$SpawnTimer.timeout.connect(_on_spawn_timer_timeout)
+	$BombTimer.timeout.connect(_on_bomb_timer_timeout)
 	# Keep processing when paused for input and background animation
 	process_mode = PROCESS_MODE_ALWAYS
 	# Generate background stars with random blink phases
@@ -29,6 +36,8 @@ func _ready() -> void:
 		star_blink_speeds.append(randf_range(0.5, 2.0))
 	# Spawn initial 1 star
 	spawn_new_star()
+	# Start bomb timer (every 10 seconds)
+	$BombTimer.start()
 	queue_redraw()
 
 func _input(event: InputEvent) -> void:
@@ -39,15 +48,18 @@ func toggle_pause() -> void:
 	is_paused = !is_paused
 	if is_paused:
 		$SpawnTimer.stop()
+		$BombTimer.stop()
 		$Player.process_mode = PROCESS_MODE_DISABLED
 		for child in get_children():
-			if child.name.begins_with("Star"):
+			if child.name.begins_with("Star") or child.name.begins_with("Bomb"):
 				child.process_mode = PROCESS_MODE_DISABLED
 	else:
-		$SpawnTimer.start()
+		if not is_game_over:
+			$SpawnTimer.start()
+			$BombTimer.start()
 		$Player.process_mode = PROCESS_MODE_INHERIT
 		for child in get_children():
-			if child.name.begins_with("Star"):
+			if child.name.begins_with("Star") or child.name.begins_with("Bomb"):
 				child.process_mode = PROCESS_MODE_INHERIT
 
 func _process(delta: float) -> void:
@@ -125,9 +137,36 @@ func _on_star_missed(points: int) -> void:
 	_update_score_display()
 	ensure_min_stars()
 
+func _on_bomb_timer_timeout() -> void:
+	if is_game_over || is_paused:
+		return
+	spawn_new_bomb()
+
+func spawn_new_bomb() -> void:
+	var bomb = bomb_scene.instantiate()
+	bomb.name = "Bomb"
+	bomb.position.x = randf_range(SPAWN_X_MIN, SPAWN_X_MAX)
+	bomb.position.y = SPAWN_Y
+	bomb.hit.connect(_on_bomb_hit)
+	add_child(bomb)
+
+func _on_bomb_hit() -> void:
+	bomb_hits += 1
+	$Player.half_width()
+	print("Bomb hit! bomb_hits: ", bomb_hits)
+	if bomb_hits >= MAX_BOMB_HITS:
+		game_over()
+
+func game_over() -> void:
+	is_game_over = true
+	$SpawnTimer.stop()
+	$BombTimer.stop()
+	$Player.process_mode = PROCESS_MODE_DISABLED
+	$CanvasLayer/GameOverLabel.visible = true
+
 func ensure_min_stars() -> void:
 	var star_count = count_stars()
-	while star_count < 1:
+	while star_count < 1 and not is_game_over:
 		spawn_new_star()
 		star_count += 1
 

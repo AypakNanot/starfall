@@ -12,6 +12,11 @@ script = ExtResource("1_main")
 wait_time = 0.8
 autostart = true
 
+[node name="BombTimer" type="Timer" parent="." unique_id="bomb_timer_123"]
+wait_time = 10.0
+autostart = true
+one_shot = false
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id="1950001958"]
 
 [node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id="1679815835"]
@@ -34,3 +39,17 @@ theme_override_font_sizes/font_size = 48
 text = "PAUSED"
 alignment = 1
 valignment = 1
+
+[node name="GameOverLabel" type="Label" parent="CanvasLayer" unique_id="game_over_456"]
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+anchor_left = 0.5
+anchor_top = 0.5
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+alignment = 1
+valignment = 1
+modulate = Color(1, 0.3, 0.3)
